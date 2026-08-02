@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little World of Friendship ✨</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Fonts & Libraries -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <!-- Crazy Voice Passcode Lock Screen -->
+<div id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+        <h2>🔒 RESTRICTED ACCESS!</h2>
+        <p>To enter this vault, you must loudly declare:</p>
+        <blockquote style="color: #ffd6ec; font-size: 1.2rem; font-weight: bold;">
+            "I LOVE YOU THANU"
+        </blockquote>
+        <p style="font-size: 0.85rem; color: #aaa;">(Click mic and scream/say it loud & clear! 🎙️)</p>
+        
+        <button id="mic-btn" class="mic-btn" onclick="startVoicePasscode()">🎙️</button>
+        
+        <div id="lock-status" class="status-text">Tap mic to speak...</div>
+        
+        <!-- Emergency Bypass for quiet places -->
+        <p style="margin-top: 25px; font-size: 0.75rem; color: #666; cursor: pointer; text-decoration: underline;" 
+           onclick="bypassLock()">
+           (In public? Click here for secret override 🤫)
+        </p>
+    </div>
+</div>
+
+    <!-- Background Audio -->
+    <audio id="bg-music" loop>
+        <source src="assets/music/friendship.mpeg" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Background Layer -->
+    <div id="floating-container"></div>
+
+    <!-- Top Header Control Bar -->
+    <div class="top-controls">
+        <div class="control-pill" onclick="toggleFullScreen()">🖥️ Fullscreen</div>
+        <div class="control-pill" onclick="toggleMusic()">🎵 <span id="music-status">Play Music</span></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="pixel-card">
+            <h1 class="sparkle-text">A Little World of Friendship 🌸</h1>
+            <p id="story" class="typewriter"></p>
+            
+            <div class="animal-pets">
+                <span class="pet" title="Guinea Pig!">🐹</span>
+                <span class="pet" title="Bunny!">🐰</span>
+                <span class="pet" title="Kitten!">🐱</span>
+                <span class="pet" title="Butterfly!">🦋</span>
+            </div>
+            
+            <button class="btn" onclick="scrollToSection('interactive-story')">Launch Unhinged Feed ➔</button>
+        </div>
+    </section>
+
+    <!-- Full Screen Mixed Media Feed Section -->
+    <section id="interactive-story" class="section feed-section">
+        <h2>🔥 The Unhinged Memories Reel</h2>
+        <p class="subtitle">Use Next ➔ or hit Fullscreen for the ultimate experience!</p>
+
+        <!-- Fullscreen Card Feed Container -->
+        <div class="feed-container">
+            <div id="media-card" class="media-card animated-card">
+                <!-- Javascript will inject full screen photos/videos dynamically here -->
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="feed-controls">
+                <button class="control-btn" onclick="prevCard()">⬅️ Previous</button>
+                <span id="card-counter" class="counter-badge">1 / 17</span>
+                <button class="control-btn highlight" onclick="nextCard()">Next Memory ➔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Surprise Boxes Section -->
+    <section id="surprises" class="section">
+        <h2>🎁 Surprise Box</h2>
+        <div class="gifts-container">
+            <div class="gift-box" onclick="openGift('gift1')">
+                <span class="gift-icon">🎁</span>
+                <p>Open Secret Letter 💌</p>
+            </div>
+            <div class="gift-box" onclick="openGift('gift2')">
+                <span class="gift-icon">🎉</span>
+                <p>Grand Celebration 🎆</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Popup -->
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" id="modal-body" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- Hidden Letters Content -->
+    <div id="gift1-content" style="display:none;">
+        <h3>💌 A Special Note For You</h3>
+        <p>Thank you for bringing so much brightness, joy, and unconditional support into my life. Every single memory we make together is unforgettable. Happy Friendship Day! 💖✨</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

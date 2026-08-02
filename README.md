@@ -1,0 +1,1 @@
+Replace assets with your photos/videos/music.
